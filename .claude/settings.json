@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "go",
+            "args": ["run", "-C", "${CLAUDE_PROJECT_DIR}", "./cmd/guardmigrations"],
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

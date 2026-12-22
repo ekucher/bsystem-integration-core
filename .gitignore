@@ -8,6 +8,7 @@ dist/
 /mapping-audit
 /server
 /checkhostnames
+/guardmigrations
 .env
 *.log
 coverage.out

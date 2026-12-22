@@ -89,6 +89,12 @@ the schema stays ahead of it.
 Never drop a column or a table autonomously. Adding one that nothing reads yet
 is free; removing one that something still reads is an outage.
 
+Never edit a migration that is already on `main`; add the next number instead.
+In Claude Code sessions a hook (`cmd/guardmigrations`, registered in
+`.claude/settings.json`) refuses such an edit made with the Edit or Write tool.
+It does not inspect shell commands. A migration that exists only on your branch
+stays editable. The baseline is your local `origin/main`, so fetch first.
+
 ## Conventions worth knowing before you argue with them
 
 Each of these is written up where it was decided, because each looks arbitrary
